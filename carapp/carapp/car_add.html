@@ -1,0 +1,40 @@
+{% extends 'carapp/base.html' %}
+
+{% block title %}Cars - Car Management{% endblock %}
+
+{% block content %}
+  <h1 class="mb-4">Cars</h1>
+
+  {% if not cars %}
+    <div class="alert alert-info">No cars found.</div>
+  {% endif %}
+
+  <div class="row">
+    {% for car in cars %}
+      <div class="col-md-4 mb-4">
+        <div class="card h-100">
+          {% if car.image %}
+            <img src="{{ car.image.url }}" class="card-img-top" style="height:180px; object-fit:cover;">
+          {% else %}
+            <div style="height:180px; display:flex; align-items:center; justify-content:center; background:#f5f5f5;">
+              <strong>No image</strong>
+            </div>
+          {% endif %}
+
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">{{ car.brand }} {{ car.model }}</h5>
+            <p class="card-text mb-1"><strong>Year:</strong> {{ car.year }}</p>
+            <p class="card-text mb-2"><strong>Price:</strong> ₹{{ car.price }}</p>
+            <p class="card-text small text-muted">{{ car.description|truncatechars:80 }}</p>
+
+            <div class="mt-auto">
+              <a href="{% url 'car_edit' car.id %}" class="btn btn-sm btn-primary">Edit</a>
+              <a href="{% url 'car_delete' car.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Delete this car?');">Delete</a>
+              <a href="#" class="btn btn-sm btn-outline-secondary">Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}
